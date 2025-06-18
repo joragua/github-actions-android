@@ -1,0 +1,33 @@
+name: Calens Changelog
+
+permissions:
+  contents: read
+
+on:
+  push:
+
+jobs:
+  generate-calens-changelog:
+    permissions:
+      contents: write
+    name: Generate Calens Changelog
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run Calens
+        uses: actionhippie/calens@v1
+        with:
+          target: CHANGELOG.md
+
+      - name: Commit files
+        uses: GuillaumeFalourd/git-commit-push@v1.3
+        with:
+          email: example@example.com
+          name: example
+          commit_message: "docs: update calens changelog"
+          access_token: ${{ secrets.GH_PAT }}
