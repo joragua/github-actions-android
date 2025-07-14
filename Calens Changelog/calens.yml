@@ -14,16 +14,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+
+      # Clone the repository code into the runner
       - name: Checkout
         uses: actions/checkout@v4
         with:
           persist-credentials: false
 
+      # Generate a changelog using Calens tool
       - name: Run Calens
         uses: actionhippie/calens@v1
         with:
           target: CHANGELOG.md
 
+      # Commit and push the generated changelog to the current branch
       - name: Commit files
         uses: GuillaumeFalourd/git-commit-push@v1.3
         with:
