@@ -9,6 +9,7 @@ on:
 
 jobs:
   sbom:
+    name: Generate and upload SBOM
     runs-on: ubuntu-latest
 
     steps:
