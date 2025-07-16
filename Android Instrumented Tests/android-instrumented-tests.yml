@@ -12,21 +12,26 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+
+      # Clone the repository code into the runner
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Install and configure Java 17
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
 
+      # Enable and configure KVM for hardware acceleration
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
+      # Run instrumented Android tests on a virtual emulator
       - name: Run Instrumented Tests with emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
