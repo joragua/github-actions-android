@@ -1,0 +1,32 @@
+name: Update README timestamp
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Update README timestamp
+        run: |
+          DATE=$(date +"%Y-%m-%d %H:%M")
+
+          sed -i '/^Updated:/d' README.md
+
+          echo "" >> README.md
+          echo "Updated: $DATE" >> README.md
+
+      - name: Commit files
+        uses: GuillaumeFalourd/git-commit-push@v1.3
+        with:
+          email: joraguadevops@gmail.com
+          name: joragua-devops
+          commit_message: "docs: update README"
+          access_token: ${{ secrets.GH_PAT }}
