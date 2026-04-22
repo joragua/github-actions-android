@@ -20,35 +20,6 @@ jobs:
         with:
           fetch-depth: 25
 
-      # Validate commit messages using Conventional Commits
+      # Validate commit messages using Conventional Commits action
       - name: Validate Commit Messages
-        run: |
-          # Set the conventional commits regex
-          REGEX='^(docs|fix|feat|chore|refactor|test|style|build|ci): [a-z].{9,}$'
-          
-          # Get the base branch 
-          BASE_BRANCH="${{ github.event.pull_request.base.ref }}"
-          
-          # Fetch the base branch with no verbosity
-          git fetch --quiet origin "$BASE_BRANCH"
-          
-          # Get all commits of the PR
-          mapfile -t COMMITS < <(git log origin/$BASE_BRANCH..HEAD --pretty=format:'%s')
-          
-          # Create a variable to count if there are errors
-          ERRORS=0
-          
-          # Validate each commit message
-          for commit in "${COMMITS[@]}"; do
-            if ! [[ "$commit" =~ $REGEX ]]; then
-              echo "  ❌ Invalid commit: $commit"
-              ERRORS=$((ERRORS + 1))
-            else
-              echo "  ✅ Valid commit: $commit"
-            fi
-          done
-          
-          # Fail the job if there are any invalid commits
-          if [[ $ERRORS -gt 0 ]]; then
-            exit 1
-          fi
+        uses: webiny/action-conventional-commits@v1.3.1
