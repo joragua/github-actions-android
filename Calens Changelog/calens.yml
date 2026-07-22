@@ -23,7 +23,7 @@ jobs:
 
       # Generate a changelog using Calens tool
       - name: Run Calens
-        uses: actionhippie/calens@v1.12.4
+        uses: actionhippie/calens@v1.14.2
         with:
           target: CHANGELOG.md
 
