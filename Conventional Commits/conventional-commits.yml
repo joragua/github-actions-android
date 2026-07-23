@@ -16,10 +16,10 @@ jobs:
 
       # Clone the repository code into the runner with commits limit
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 25
 
       # Validate commit messages using Conventional Commits action
       - name: Validate Commit Messages
-        uses: webiny/action-conventional-commits@v1.3.1
+        uses: webiny/action-conventional-commits@v1.4.2
