@@ -16,4 +16,4 @@ This workflow:
 
 1. Runs on `pull_request` events when a PR is **opened, reopened, or synchronized**.
 2. Checks out the repository with a limited commit history (`fetch-depth: 25`)
-3. Validates all commit messages in the pull request using the Conventional Commits validator action: `webiny/action-conventional-commits@v1.3.1`
+3. Validates all commit messages in the pull request using the Conventional Commits validator action: `webiny/action-conventional-commits@v1.4.2`

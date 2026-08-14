@@ -143,7 +143,7 @@ Generates a Software Bill of Materials (SBOM) in CycloneDX format and uploads it
 5. Generates the SBOM via `./gradlew cyclonedxBom`.
 6. Converts the XML SBOM to HTML using an XSL stylesheet.
 7. Bundles `.xml`, `.json`, and `.html` into a `.zip` artifact named `sbom-<branch>-<timestamp>`.
-8. Uploads the artifact via `actions/upload-artifact@v6`.
+8. Uploads the artifact via `actions/upload-artifact@v7`.
 
 **Requirements:**
 - The [CycloneDX Gradle plugin](https://github.com/CycloneDX/cyclonedx-gradle-plugin) must be configured in the target project to provide the `cyclonedxBom` task.
