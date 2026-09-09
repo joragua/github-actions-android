@@ -158,5 +158,5 @@ All Android workflows use:
 | Tool | Version |
 |---|---|
 | `actions/checkout` | `v7` |
-| `actions/setup-java` | `v5` (JDK 17, Temurin) |
+| `actions/setup-java` | `v6` (JDK 17, Temurin) |
 | `gradle/actions/setup-gradle` | `v6` |
