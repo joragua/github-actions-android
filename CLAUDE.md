@@ -15,17 +15,17 @@ Each workflow lives in its own top-level directory alongside a `README.md` that 
 | `Android Unit Tests/` | `pull_request` | Build with `assembleDebug`, run unit tests per flavor |
 | `Android Instrumented Tests/` | `pull_request` | Run instrumented tests via `reactivecircus/android-emulator-runner@v2` on API 33 |
 | `Detekt/` | `pull_request` | Static analysis via `./gradlew detekt` |
-| `Conventional Commits/` | `pull_request` (opened/reopened/synchronize) | Validate commit messages via `webiny/action-conventional-commits@v1.3.1` |
-| `Calens Changelog/` | `push` | Auto-generate `CHANGELOG.md` via `actionhippie/calens@v1.12.4` |
+| `Conventional Commits/` | `pull_request` (opened/reopened/synchronize) | Validate commit messages via `webiny/action-conventional-commits@v1.4.2` |
+| `Calens Changelog/` | `push` | Auto-generate `CHANGELOG.md` via `actionhippie/calens@v1.14.2` |
 | `SBOM/` | `pull_request` + `workflow_dispatch` | Generate CycloneDX SBOM and upload as artifact |
 | `.github/workflows/` | `workflow_dispatch` | Repo-internal: update README timestamp |
 
 ## Key Conventions
 
 **All workflows** targeting Android use:
-- JDK 17 (Temurin distribution) via `actions/setup-java@v4`
-- Gradle caching via `gradle/actions/setup-gradle@v4`
-- `actions/checkout@v4`
+- JDK 17 (Temurin distribution) via `actions/setup-java@v6`
+- Gradle caching via `gradle/actions/setup-gradle@v6`
+- `actions/checkout@v7`
 
 **Conventional Commits**: `fetch-depth: 25` limits how far back commit validation looks. Commit types in use across this repo: `feat`, `fix`, `docs`, `build`.
 
