@@ -1,4 +1,4 @@
-Name: Conventional Commits
+name: Conventional Commits
 
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
 
       # Clone the repository code into the runner with commits limit
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
         with:
           fetch-depth: 25
 
