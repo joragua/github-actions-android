@@ -45,3 +45,5 @@ You’ll also need to create a `Personal Access Token` and add it to the reposit
 8) Enter the secret name (in this case,`GH_PAT` is used in the workflow file).
 9) Paste the token generated.
 10) Save the secret and that's it! ✅
+
+> ⚠️ **Note:** Commits created by this step will not be verified commits (they won't carry GitHub's "Verified" badge) because they are made with a Personal Access Token rather than a GPG/SSH signing key. The `GuillaumeFalourd/git-commit-push` action does not provide any option to sign/verify the commit.
