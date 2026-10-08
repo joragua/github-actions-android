@@ -18,7 +18,6 @@ Each workflow lives in its own top-level directory alongside a `README.md` that 
 | `Conventional Commits/` | `pull_request` (opened/reopened/synchronize) | Validate commit messages via `webiny/action-conventional-commits@v1.4.2` |
 | `Calens Changelog/` | `push` | Auto-generate `CHANGELOG.md` via `actionhippie/calens@v1.14.2` |
 | `SBOM/` | `pull_request` + `workflow_dispatch` | Generate CycloneDX SBOM and upload as artifact |
-| `.github/workflows/` | `workflow_dispatch` | Repo-internal: update README timestamp |
 
 ## Key Conventions
 
@@ -27,11 +26,11 @@ Each workflow lives in its own top-level directory alongside a `README.md` that 
 - Gradle caching via `gradle/actions/setup-gradle@v6`
 - `actions/checkout@v7`
 
-**Conventional Commits**: `fetch-depth: 25` limits how far back commit validation looks. Commit types in use across this repo: `feat`, `fix`, `docs`, `build`.
+**Conventional Commits**: `fetch-depth: 25` limits how far back commit validation looks. Commit types in use across this repo: `feat`, `fix`, `docs`, `build`, `ci`, `chore`.
 
 **Detekt configuration** (`Detekt/detekt-configuration.yml`): `maxIssues: 0` (zero-tolerance). The `formatting` rule set is disabled — formatting is expected to be handled separately (e.g. ktlint). Notable active checks: coroutines, empty-blocks, exceptions, naming, performance, potential-bugs, style.
 
-**Workflows that commit back** (Calens, Update README) require a `GH_PAT` repository secret (Personal Access Token). The Calens workflow uses `persist-credentials: false` on checkout to avoid conflicts with the commit step.
+**Workflows that commit back** (Calens) require a `GH_PAT` repository secret (Personal Access Token). The Calens workflow uses `persist-credentials: false` on checkout to avoid conflicts with the commit step.
 
 **SBOM workflow**: Requires `cyclonedxBom` Gradle task (CycloneDX plugin) and an XSL stylesheet at `sbom/cyclonedx-xml-to-html.xslt` in the target project. Outputs `.xml`, `.json`, and `.html` bundled into a `.zip` artifact with a branch+timestamp name.
 

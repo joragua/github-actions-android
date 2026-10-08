@@ -11,7 +11,7 @@ A collection of reusable GitHub Actions workflow templates for Android projects.
 | [Android Unit Tests](#android-unit-tests) | `pull_request` | `Android Unit Tests/android-unit-tests.yml` |
 | [Android Instrumented Tests](#android-instrumented-tests) | `pull_request` | `Android Instrumented Tests/android-instrumented-tests.yml` |
 | [Detekt](#detekt) | `pull_request` | `Detekt/detekt.yml` |
-| [Conventional Commits](#conventional-commits) | `pull_request` (opened/reopened/synchronized) | `Conventional Commits/conventional-commits.yml` |
+| [Conventional Commits](#conventional-commits) | `pull_request` (opened/reopened/synchronize) | `Conventional Commits/conventional-commits.yml` |
 | [Calens Changelog](#calens-changelog) | `push` | `Calens Changelog/calens.yml` |
 | [SBOM](#sbom) | `pull_request` + `workflow_dispatch` | `SBOM/sbom-as-artifact.yml` |
 
@@ -85,7 +85,7 @@ Validates that all commit messages in a pull request follow the [Conventional Co
 
 **Destination:** `.github/workflows/conventional-commits.yml`
 
-**Trigger:** `pull_request` events — opened, reopened, or synchronized.
+**Trigger:** `pull_request` events — opened, reopened, or synchronize.
 
 **Steps:**
 1. Checks out the repository with `fetch-depth: 25` to limit history lookups.
