@@ -18,4 +18,4 @@ This workflow:
 2. Checks out the repository.
 3. Sets up Java Development Kit (JDK) version 17 using the Temurin distribution.
 4. Configures KVM for hardware acceleration.
-5. Runs instrumented tests on a custom virtual emulator.
+5. Runs instrumented tests on a virtual emulator (API 33, `google_apis` target, `x86_64` architecture, Pixel profile) via `reactivecircus/android-emulator-runner@v2`.
