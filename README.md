@@ -1,4 +1,5 @@
-<img width="1536" height="1024" alt="b8cf10f0-d098-4c9b-a06e-d74f102190da" src="https://github.com/user-attachments/assets/4e40f4cd-4094-4319-b47e-827e9529e9d8" />
+![GitHub Actions for Android](https://github.com/user-attachments/assets/f213e148-e63d-44c4-a9c4-ef595865b018#gh-dark-mode-only)
+![GitHub Actions for Android](https://github.com/user-attachments/assets/0cd651d3-d34f-4f33-bce5-088fe551de1b#gh-light-mode-only)
 
 # GitHub Actions for Android
 
