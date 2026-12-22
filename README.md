@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/f213e148-e63d-44c4-a9c4-ef595865b018#gh-dark-mode-only" width="500" alt="GitHub Actions for Android">
-  <img src="https://github.com/user-attachments/assets/0cd651d3-d34f-4f33-bce5-088fe551de1b#gh-light-mode-only" width="500" alt="GitHub Actions for Android">
+  <img src="assets/logo-dark.png#gh-dark-mode-only" width="500" alt="GitHub Actions for Android">
+  <img src="assets/logo-light.png#gh-light-mode-only" width="500" alt="GitHub Actions for Android">
 </p>
 
 # GitHub Actions for Android
